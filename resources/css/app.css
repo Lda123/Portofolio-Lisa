@@ -1,0 +1,260 @@
+/* Import font HARUS di atas @tailwind */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Keyframes */
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes glow {
+    0% {
+        box-shadow: 0 0 5px rgba(59, 130, 246, 0.5);
+    }
+
+    100% {
+        box-shadow: 0 0 20px rgba(59, 130, 246, 0.8);
+    }
+}
+
+@keyframes slideUp {
+    0% {
+        transform: translateY(30px);
+        opacity: 0;
+    }
+
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+/* Base Styles */
+@layer base {
+    * {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: 'Inter', system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Custom Scrollbar - Simple Blue */
+    ::-webkit-scrollbar {
+        width: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: #f1f5f9;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: #3b82f6;
+        border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: #2563eb;
+    }
+}
+
+/* Custom Components */
+@layer components {
+
+    /* Glass Effect - Lebih Subtle */
+    .glass {
+        @apply bg-white/80 backdrop-blur-xl border border-gray-200/50 shadow-lg;
+    }
+
+    .glass-dark {
+        @apply bg-gray-900/80 backdrop-blur-xl border border-gray-700/50;
+    }
+
+    /* Simple Blue Gradient untuk Judul */
+    .gradient-text {
+        background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    /* Background Gradients - Simplified */
+    .gradient-bg-blue {
+        background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+    }
+
+    .gradient-bg-cool {
+        background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+    }
+
+    /* Button dengan Shadow Blue */
+    .btn-primary {
+        @apply px-6 py-3 bg-blue-600 text-white rounded-xl font-semibold shadow-lg shadow-blue-500/30 hover:bg-blue-700 hover:shadow-xl hover:shadow-blue-500/40 hover:-translate-y-0.5 transition-all duration-300;
+    }
+
+    .btn-outline {
+        @apply px-6 py-3 border-2 border-blue-600 text-blue-600 rounded-xl font-semibold hover:bg-blue-600 hover:text-white transition-all duration-300;
+    }
+}
+
+/* Custom Utilities */
+@layer utilities {
+    .line-clamp-2 {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .line-clamp-3 {
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    /* Animation Classes */
+    .animate-float {
+        animation: float 6s ease-in-out infinite;
+    }
+
+    .animate-glow {
+        animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    .animate-slide-up {
+        animation: slideUp 0.5s ease-out;
+    }
+
+    .animate-fade-in {
+        animation: fadeIn 0.6s ease-out;
+    }
+
+    /* Text Shadows - Subtle */
+    .text-shadow {
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .text-shadow-lg {
+        text-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    }
+}
+
+/* Card Styles - Clean & Modern */
+.card {
+    @apply bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden;
+}
+
+.card-hover {
+    @apply hover:-translate-y-2 transition-all duration-300;
+}
+
+/* Section Spacing */
+.section {
+    @apply py-20 px-4 sm:px-6 lg:px-8;
+}
+
+.section-title {
+    @apply text-4xl md:text-5xl font-bold text-gray-900 mb-4 text-center;
+}
+
+.section-subtitle {
+    @apply text-lg text-gray-600 text-center max-w-2xl mx-auto mb-12;
+}
+
+/* Badge Styles */
+.badge {
+    @apply inline-flex items-center px-4 py-2 rounded-full text-sm font-medium bg-blue-100 text-blue-800;
+}
+
+.badge-outline {
+    @apply inline-flex items-center px-4 py-2 rounded-full text-sm font-medium border-2 border-blue-600 text-blue-600;
+}
+
+/* Icon Container */
+.icon-box {
+    @apply w-12 h-12 rounded-xl bg-blue-100 flex items-center justify-center text-blue-600;
+}
+
+.icon-box-lg {
+    @apply w-16 h-16 rounded-2xl bg-blue-100 flex items-center justify-center text-blue-600;
+}
+
+/* Project Card Styles - TIDAK ADA 'group' */
+.project-card {
+    @apply bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300;
+}
+
+.project-card-image {
+    @apply w-full h-48 object-cover transition-transform duration-500;
+}
+
+/* Skill Card */
+.skill-card {
+    @apply bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-all duration-300 text-center;
+}
+
+/* Experience Timeline */
+.timeline-item {
+    @apply relative pl-8 pb-8 border-l-2 border-blue-200 last:pb-0;
+}
+
+.timeline-dot {
+    @apply absolute left-0 transform -translate-x-1/2 w-4 h-4 rounded-full bg-blue-600 border-4 border-white shadow-lg;
+}
+
+/* Contact Form */
+.form-input {
+    @apply w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-blue-600 focus:ring-2 focus:ring-blue-200 transition-all duration-300 outline-none;
+}
+
+.form-textarea {
+    @apply w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-blue-600 focus:ring-2 focus:ring-blue-200 transition-all duration-300 outline-none resize-none;
+}
+
+/* Navbar Scrolled State */
+#navbar.scrolled .glass {
+    @apply bg-white/95 shadow-xl;
+}
+
+/* Hover Effects */
+.hover-lift {
+    @apply hover:-translate-y-1 transition-transform duration-300;
+}
+
+.hover-scale {
+    @apply hover:scale-105 transition-transform duration-300;
+}
+
+/* Loading States */
+.loading {
+    @apply animate-pulse bg-gray-200 rounded;
+}
+
+/* Focus States */
+.focus-ring {
+    @apply focus:ring-4 focus:ring-blue-200 focus:outline-none;
+}
